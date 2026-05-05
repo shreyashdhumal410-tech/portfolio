@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shreyash Dhumal | Resume</title>
+    <!-- Google Fonts: Montserrat for that sleek PDF look from the screenshot -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background-color: #525659; /* Dark gray similar to PDF viewer backgrounds */
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            color: #000;
+        }
+
+        .a4-page {
+            width: 210mm;
+            min-height: 297mm;
+            background: #fff;
+            padding: 15mm 20mm;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* -------------------------
+           Header Section
+           ------------------------- */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 25px;
+        }
+
+        .profile-img {
+            width: 140px;
+            height: 160px; /* Slightly rectangular like the screenshot */
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .header-main {
+            flex: 1;
+        }
+
+        .first-name {
+            font-size: 26px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin: 0;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .last-name {
+            font-size: 46px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 0;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .job-title {
+            font-size: 18px;
+            color: #444;
+            font-weight: 400;
+            margin-top: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .header-contact {
+            border-left: 2px solid #bde0f5; /* Light blue divider */
+            padding-left: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.8;
+            color: #000;
+            min-width: 200px;
+        }
+
+        .header-contact span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* -------------------------
+           Content Sections
+           ------------------------- */
+        .section-wrap {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            border-top: 2px solid #c9e4f5; /* Light blue top border */
+            padding-top: 10px;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            color: #000;
+        }
+
+        .summary-text {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #333;
+            margin: 0 0 10px 10px;
+        }
+
+        /* Education Layout */
+        .edu-item {
+            margin-bottom: 12px;
+        }
+
+        .edu-header-main {
+            font-size: 13px;
+        }
+
+        .edu-date {
+            font-weight: 800;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .edu-title {
+            font-weight: 700;
+        }
+
+        .edu-divider {
+            height: 2px;
+            background-color: #c9e4f5;
+            margin: 6px 0;
+        }
+
+        .edu-desc {
+            font-size: 12px;
+            font-style: italic;
+            color: #333;
+            line-height: 1.5;
+            padding-left: 20px;
+        }
+        
+        .edu-desc-normal {
+            font-size: 12px;
+            color: #333;
+            line-height: 1.5;
+            padding-left: 20px;
+        }
+
+        /* Lists for Skills, Certs, Hobbies */
+        .bullet-list {
+            list-style-type: disc;
+            padding-left: 30px;
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.6;
+            font-weight: 700;
+            font-style: italic;
+            color: #111;
+        }
+        
+        .bullet-list-normal {
+            list-style-type: disc;
+            padding-left: 30px;
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.6;
+            font-weight: 700;
+            color: #111;
+        }
+
+        /* Projects Section */
+        .project-item {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+        
+        .project-title {
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+        
+        .project-tech {
+            font-size: 11px;
+            font-weight: 700;
+            font-style: italic;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        
+        .project-desc {
+            font-size: 12px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        /* -------------------------
+           Floating Action Buttons
+           ------------------------- */
+        .fab-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        .fab-left {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        .btn {
+            background-color: #333;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #555;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: #0b66c2; /* LinkedIn style blue */
+        }
+        .btn-primary:hover {
+            background-color: #004182;
+        }
+
+        /* Hide buttons during print */
+        @media print {
+            body { 
+                background: none; 
+                padding: 0; 
+                display: block; 
+            }
+            .a4-page { 
+                box-shadow: none; 
+                width: 100%; 
+                padding: 0; 
+            }
+            .fab-container, .fab-left { 
+                display: none; 
+            }
+        }
+        
+        @media (max-width: 800px) {
+            .a4-page {
+                width: 95%;
+                padding: 20px;
+            }
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .header-contact {
+                border-left: none;
+                border-top: 2px solid #bde0f5;
+                padding-left: 0;
+                padding-top: 15px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .fab-container, .fab-left {
+                position: static;
+                justify-content: center;
+                margin-top: 15px;
+                margin-bottom: 20px;
+            }
+            .fab-left {
+                margin-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fab-left">
+        <a href="index.html" class="btn"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+    </div>
+
+    <div class="fab-container">
+        <a href="Shreyash_Dhumal_Resume.pdf" class="btn btn-primary" download>
+            <i class="fas fa-download"></i> Download PDF
+        </a>
+    </div>
+
+    <!-- The A4 Resume Container -->
+    <div class="a4-page">
+        
+        <!-- Header -->
+        <div class="header">
+            <img src="profile.jpg" alt="Shreyash Dhumal" class="profile-img">
+            <div class="header-main">
+                <h2 class="first-name">SHREYASH</h2>
+                <h1 class="last-name">DHUMAL</h1>
+                <p class="job-title">Software Engineer</p>
+            </div>
+            <div class="header-contact">
+                <span>&bull; shreyash.dhumal410@gmail.com</span>
+                <span>&bull; Pune, Maharashtra, 411001</span>
+                <span>&bull; Github.com/shreyash5279</span>
+            </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="section-wrap">
+            <div class="section-title">SUMMARY</div>
+            <p class="summary-text">
+                Enthusiastic Information Technology student with a strong foundation in software development and problem-solving. Currently pursuing a Bachelor of Engineering at Savitribai Phule Pune University, seeking opportunities to build technical skills and gain practical experience.
+            </p>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="section-wrap">
+            <div class="section-title">EDUCATION</div>
+            
+            <div class="edu-item">
+                <div class="edu-header-main">
+                    <span class="edu-date">2025 &mdash; 2029</span>
+                    <span class="edu-title">Bachelor of Engineering in Information Technology</span>
+                </div>
+                <div class="edu-divider"></div>
+                <div class="edu-desc">
+                    Savitribai Phule Pune University, Pune<br>
+                    Developing fundamental knowledge in programming and software development with a focus on problem-solving, logical thinking, and practical implementation through academic projects.
+                </div>
+            </div>
+
+            <div class="edu-item">
+                <div class="edu-header-main">
+                    <span class="edu-date">2025</span>
+                    <span class="edu-title">Class 12 (HSC), S.N.D.P Kanishth Mahavidyalaya</span>
+                </div>
+                <div class="edu-divider"></div>
+                <div class="edu-desc">Percentage: 60%</div>
+            </div>
+
+            <div class="edu-item">
+                <div class="edu-header-main">
+                    <span class="edu-date">2023</span>
+                    <span class="edu-title">Class 10 (SSC), Shree Wakeshwar Vidyalaya Peth</span>
+                </div>
+                <div class="edu-divider"></div>
+                <div class="edu-desc">Percentage: 91%</div>
+            </div>
+        </div>
+
+        <!-- SKILLS -->
+        <div class="section-wrap">
+            <div class="section-title">SKILLS</div>
+            <ul class="bullet-list">
+                <li>Python, C++ language</li>
+                <li>HTML, CSS, JavaScript</li>
+                <li>Data Structures & Algorithms</li>
+                <li>Pandas, Matplotlib</li>
+                <li>Problem Solving, Team Work, Time Management</li>
+            </ul>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="section-wrap">
+            <div class="section-title">PROJECTS</div>
+            
+            <div class="project-item">
+                <div class="project-title">Smart Task Manager Web App</div>
+                <div class="project-tech">HTML, CSS, JavaScript</div>
+                <div class="project-desc">Built a task management web application that allows users to create, update, and delete tasks with deadline reminders and priority tagging.</div>
+            </div>
+
+            <div class="project-item">
+                <div class="project-title">Student Result Analyzer</div>
+                <div class="project-tech">Python, Pandas, Matplotlib</div>
+                <div class="project-desc">Developed a Python-based data analysis tool to evaluate student performance and generate visual reports for better academic insights.</div>
+            </div>
+        </div>
+
+        <!-- CERTIFICATIONS AND LICENSES -->
+        <div class="section-wrap">
+            <div class="section-title">CERTIFICATIONS AND LICENSES</div>
+            <ul class="bullet-list-normal">
+                <li>Python Essential 1 & Python Essential 2</li>
+                <li>Anthropic = Claude 101</li>
+                <li>AI Fluency: Framework & Foundation</li>
+                <li>AI Fluency for Students & Nonprofits</li>
+            </ul>
+        </div>
+
+        <!-- WEBSITES AND SOCIAL LINKS -->
+        <div class="section-wrap">
+            <div class="section-title">WEBSITES AND SOCIAL LINKS</div>
+            <ul class="bullet-list">
+                <li>Shreyash Dhumal: Linkedin.com/in/shreyash-dhumal-191899368</li>
+                <li>Shreyash: Github.com/shreyash5279/Shreyash-Dhumal.git</li>
+            </ul>
+        </div>
+
+    </div>
+
+</body>
+</html>
